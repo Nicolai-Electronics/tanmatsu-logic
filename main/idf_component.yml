@@ -1,0 +1,5 @@
+dependencies:
+  idf: ">=5.5.1"
+  badgeteam/badge-bsp: "=2.0.4"
+  robotman2412/pax-gfx: "=2.2.2"
+  robotman2412/pax-codecs: "=1.0.1"
