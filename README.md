@@ -116,6 +116,15 @@ make monitor      # serial monitor
 `make format` formats the sources with clang-format. Settings changed with `make menuconfig` only end up in the
 local `sdkconfig_tanmatsu`, which is ignored by git; copy lasting changes to `sdkconfigs/tanmatsu`.
 
+## Releasing
+
+Every push builds the launcher package: `metadata/` (`metadata.json` and the icons), `application.bin`, the
+README, `LICENSE` and the licenses of the components in `LICENSES/`. Pushing a tag `vX.Y.Z` and making a release
+for it sets the version in the packaged `metadata.json` to X.Y.Z, adds `tanmatsu.zip` to the release and opens
+(or updates) a pull request on [the app repository](https://github.com/Nicolai-Electronics/app-repository) that
+puts the package in `nl.nicolaielectronics.logicanalyzer/`. This needs the repository secret
+`APP_REPOSITORY_TOKEN`: a token that may push branches to the app repository and open pull requests there.
+
 ## Development
 
 `PLAN.md` describes the design: the capture engine, the trigger, memory bandwidth limits and the file format.
